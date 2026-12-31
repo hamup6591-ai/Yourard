@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بطاقتك - لتجارة البطاقات الإلكترونية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:#fff;color:#000;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+.top-head{background:#000;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.top-head .logo{color:#fff;font-size:1.2rem;font-weight:800;letter-spacing:.2px}
+.top-head .logo span{color:#f07a8d}
+.top-head nav{display:flex;gap:20px}
+.top-head nav a{color:#fff;font-size:.9rem;opacity:.85;transition:.2s}
+.top-head nav a:hover{opacity:1;color:#f07a8d}
+
+.hero{position:relative;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%);color:#fff;padding:80px 20px 320px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(240,122,141,.08) 0%,transparent 50%);pointer-events:none}
+.hero h1{font-size:2.6rem;font-weight:800;line-height:1.5;margin-bottom:16px;max-width:700px;margin:0 auto 16px;position:relative}
+.hero .subtitle{font-size:1.15rem;opacity:.9;max-width:600px;margin:0 auto 24px;line-height:1.8}
+.hero .badge{display:inline-block;background:rgba(240,122,141,.15);border:1px solid rgba(240,122,141,.3);color:#f07a8d;padding:6px 18px;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:20px}
+
+.form-wrap{max-width:560px;margin:-200px auto 0;padding:0 20px;position:relative;z-index:5}
+.form-card{background:#fff;border-radius:18px;padding:30px 24px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.form-card h2{font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:8px}
+.form-card .card-sub{text-align:center;color:#666;font-size:.9rem;margin-bottom:22px;line-height:1.7}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:2px solid #eee;padding:14px 10px;border-radius:12px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;transition:.3s;color:#000}
+.card-btn:hover{border-color:#f07a8d;background:#fff5f6;transform:translateY(-2px);box-shadow:0 6px 20px rgba(240,122,141,.15)}
+.card-btn .icon{font-size:1.5rem}
+.card-btn-full{grid-column:1/-1;background:#f07a8d;color:#fff;border-color:#f07a8d}
+.card-btn-full:hover{background:#e55a73;border-color:#e55a73}
+
+.categories{padding:70px 20px;background:#fff;text-align:center}
+.categories h2{font-size:2rem;font-weight:800;margin-bottom:12px}
+.categories .sec-sub{color:#666;max-width:600px;margin:0 auto 40px;line-height:1.8}
+.cat-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.cat-card{background:#fff;border:2px solid #f0f0f0;border-radius:16px;padding:28px 24px;text-align:center;transition:.3s;cursor:pointer}
+.cat-card:hover{border-color:#f07a8d;box-shadow:0 8px 30px rgba(240,122,141,.12);transform:translateY(-4px)}
+.cat-card .cat-icon{font-size:2.8rem;margin-bottom:14px}
+.cat-card h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}
+.cat-card p{color:#666;font-size:.9rem;line-height:1.7}
+
+.how-it-works{padding:70px 20px;background:#f9f9f9;text-align:center}
+.how-it-works h2{font-size:2rem;font-weight:800;margin-bottom:40px}
+.steps{max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px}
+.step{text-align:center}
+.step-num{width:50px;height:50px;border-radius:50%;background:#f07a8d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;margin:0 auto 16px}
+.step h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.step p{color:#666;font-size:.9rem;line-height:1.7}
+
+.features{padding:70px 20px;background:#fff;text-align:center}
+.features h2{font-size:2rem;font-weight:800;margin-bottom:40px}
+.feat-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.feat-item{background:#fff;border:2px solid #f0f0f0;border-radius:14px;padding:24px;text-align:right}
+.feat-item .feat-icon{font-size:2rem;margin-bottom:10px}
+.feat-item h3{font-size:1.1rem;font-weight:700;margin-bottom:8px;color:#000}
+.feat-item p{color:#555;font-size:.9rem;line-height:1.8}
+
+.company-section{background:#000;color:#fff;padding:50px 20px;text-align:center}
+.company-section h3{font-size:1.6rem;font-weight:800;margin-bottom:8px}
+.company-section .ar-name{opacity:.85;margin-bottom:28px}
+.company-grid{max-width:620px;margin:0 auto;text-align:right;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:.95rem;line-height:1.8}
+.company-grid .label{opacity:.7}
+.company-grid .value{font-weight:700}
+
+.disclaimer-box{max-width:720px;margin:36px auto 0;background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:24px;text-align:right;font-size:.9rem;line-height:1.9;color:#ddd}
+.disclaimer-box h4{color:#fff;font-size:1.1rem;font-weight:800;margin-bottom:12px;text-align:center}
+.disclaimer-box p{margin-bottom:10px}
+.disclaimer-box a{color:#f07a8d}
+
+.faq-section{padding:70px 20px;background:#fff;text-align:center}
+.faq-section h2{font-size:2rem;font-weight:800;margin-bottom:12px}
+.faq-note{max-width:720px;margin:0 auto 30px;color:#555;font-size:.95rem;line-height:1.8;background:#fff5f6;border:1px solid #ffd5da;border-radius:10px;padding:14px 20px}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq{border:2px solid #e63946;border-radius:12px;background:#fff;overflow:hidden;transition:.3s}
+.faq.open{box-shadow:0 8px 24px rgba(230,57,70,.15)}
+.faq-q{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;cursor:pointer;font-family:inherit;font-size:1rem;font-weight:700;color:#000;text-align:right;gap:14px}
+.faq-q:hover{background:#fff5f6}
+.faq-icon{width:30px;height:30px;border-radius:50%;background:#e63946;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;flex-shrink:0;transition:.3s}
+.faq.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;padding:0 20px;color:#333;font-size:.95rem;line-height:1.8;text-align:right;transition:max-height .3s,padding .3s}
+.faq.open .faq-a{max-height:500px;padding:0 20px 18px}
+
+.legal-section{background:#000;color:#fff;padding:50px 20px;text-align:center}
+.legal-section h2{font-size:1.5rem;font-weight:700;margin-bottom:24px}
+.legal-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.legal-link{display:inline-block;color:#fff;border:1.5px solid #fff;padding:10px 24px;border-radius:10px;font-weight:600;min-width:180px;transition:.2s}
+.legal-link:hover{background:#fff;color:#000}
+
+.footer{background:#000;color:#fff;padding:40px 20px 30px;text-align:center;border-top:1px solid #222}
+.footer .flogo{font-size:1.6rem;font-weight:800;margin-bottom:20px}
+.footer .flogo span{color:#f07a8d}
+.footer p{margin-bottom:10px;font-size:.95rem;opacity:.95}
+.footer a{color:#fff;text-decoration:underline}
+.footer .copy{font-size:.85rem;opacity:.7;margin-top:14px}
+
+@media(max-width:640px){
+  .hero{padding:50px 20px 180px}
+  .hero h1{font-size:1.6rem}
+  .form-wrap{margin-top:-140px}
+  .btn-grid{grid-template-columns:1fr}
+  .categories h2,.how-it-works h2,.features h2,.faq-section h2{font-size:1.5rem}
+  .top-head nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top-head">
+  <div class="logo"><span>بطاقتك</span> | Yourcard</div>
+  <nav>
+    <a href="#categories">البطاقات</a>
+    <a href="#how">كيف تشتري</a>
+    <a href="#about">من نحن</a>
+    <a href="#faq">الأسئلة الشائعة</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="badge">🛡️ متجر مرخّص من دائرة الاقتصاد والسياحة - دبي</div>
+  <h1>بطاقاتك الإلكترونية المفضّلة في مكان واحد</h1>
+  <p class="subtitle">اشترِ بطاقات الألعاب والتطبيقات والخدمات الرقمية بأسعار تنافسية — توصيل فوري إلى بريدك الإلكتروني.</p>
+</section>
+
+<div class="form-wrap">
+  <div class="form-card">
+    <h2>اختر نوع البطاقة</h2>
+    <p class="card-sub">تصفّح الفئات واختر البطاقة المناسبة لك</p>
+    <div class="btn-grid">
+      <button class="card-btn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><span class="icon">🎮</span><span>بطاقات ألعاب</span></button>
+      <button class="card-btn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><span class="icon">📱</span><span>بطاقات متاجر</span></button>
+      <button class="card-btn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><span class="icon">🎵</span><span>بطاقات ترفيه</span></button>
+      <button class="card-btn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><span class="icon">💳</span><span>بطاقات دفع</span></button>
+      <button class="card-btn card-btn-full" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">تصفّح جميع البطاقات</button>
+    </div>
+  </div>
+</div>
+
+<section id="categories" class="categories">
+  <h2>فئات البطاقات المتوفرة</h2>
+  <p class="sec-sub">نوفّر لك أكثر البطاقات الإلكترونية طلباً في السوق بأسعار منافسة وتوصيل فوري.</p>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-icon">🍎</div>
+      <h3>بطاقات آيتونز / Apple</h3>
+      <p>بطاقات آيتونز وApp Store لجميع المتاجر الإقليمية — تعبئة حساب Apple بسهولة.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">▶️</div>
+      <h3>بطاقات Google Play</h3>
+      <p>اشترِ تطبيقات وألعاب واشتراكات من متجر Google Play بالمبلغ المناسب لك.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🎮</div>
+      <h3>بطاقات PlayStation</h3>
+      <p>بطاقات PSN وPS Plus لشراء الألعاب والمحتوى الحصري على PlayStation.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🟢</div>
+      <h3>بطاقات Xbox</h3>
+      <p>بطاقات Xbox Live و Game Pass للاستمتاع بأحدث الألعاب والمحتوى.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🟣</div>
+      <h3>بطاقات Steam</h3>
+      <p>بطاقات Steam Wallet لشراء الألعاب والعروض من أكبر متجر ألعاب كمبيوتر.</p>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🎬</div>
+      <h3>بطاقات الترفيه</h3>
+      <p>بطاقات Netflix و Spotify وغيرها من خدمات البث والترفيه الرقمي.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how-it-works">
+  <h2>كيف تشتري بطاقتك؟</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>اختر البطاقة</h3>
+      <p>تصفّح الفئات واختر البطاقة والفئة المناسبة لك.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>أتمم الدفع</h3>
+      <p>ادفع بالطريقة المناسبة لك — بطاقة بنكية أو تحويل أو محفظة إلكترونية.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>استلم الكود</h3>
+      <p>يصلك كود البطاقة فوراً على بريدك الإلكتروني أو عبر واتساب.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>لماذا بطاقتك؟</h2>
+  <div class="feat-grid">
+    <div class="feat-item">
+      <div class="feat-icon">⚡</div>
+      <h3>توصيل فوري</h3>
+      <p>استلم كود البطاقة خلال دقائق معدودة من إتمام الدفع — بدون انتظار.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">💰</div>
+      <h3>أسعار تنافسية</h3>
+      <p>نوفّر لك أفضل الأسعار في السوق مع عروض وخصومات مستمرة.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🛡️</div>
+      <h3>متجر مرخّص</h3>
+      <p>مؤسسة مرخّصة رسمياً من دائرة الاقتصاد والسياحة - دبي، رخصة رقم 1558542.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🎧</div>
+      <h3>دعم فني متواصل</h3>
+      <p>فريق دعم فني جاهز لمساعدتك عبر واتساب والبريد الإلكتروني.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🔒</div>
+      <h3>دفع آمن</h3>
+      <p>طرق دفع آمنة ومتعددة مع حماية كاملة لبياناتك.</p>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">🌍</div>
+      <h3>بطاقات متنوعة</h3>
+      <p>نغطي أشهر المتاجر والمنصات الرقمية بفئات متعددة تناسب الجميع.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="company-section">
+  <h3>Yourcard</h3>
+  <p class="ar-name">بطاقتك لتجارة البطاقات الإلكترونية</p>
+  <div class="company-grid">
+    <div class="label">رقم الرخصة:</div><div class="value">1558542</div>
+    <div class="label">تاريخ الإصدار:</div><div class="value">2025-10-02</div>
+    <div class="label">تاريخ الانتهاء:</div><div class="value">2027-10-01</div>
+    <div class="label">سلطة الإصدار:</div><div class="value">دائرة الاقتصاد والسياحة - دبي</div>
+    <div class="label">نوع الرخصة:</div><div class="value">رخصة التاجر الإلكتروني - تجارية</div>
+    <div class="label">الشكل القانوني:</div><div class="value">مؤسسة فردية</div>
+    <div class="label">النشاط:</div><div class="value">تجارة البطاقات الإلكترونية</div>
+    <div class="label">العنوان:</div><div class="value">مكتب 101، أبو هيل، دبي - الإمارات</div>
+  </div>
+
+  <div class="disclaimer-box">
+    <h4>بيان قانوني</h4>
+    <p><strong style="color:#fff">بطاقتك لتجارة البطاقات الإلكترونية</strong> هي مؤسسة فردية مرخّصة من <strong style="color:#fff">دائرة الاقتصاد والسياحة - دبي</strong> برقم رخصة <strong style="color:#fff">1558542</strong>، ومقرها إمارة دبي - الإمارات العربية المتحدة.</p>
+    <p>المؤسسة متخصصة في <strong style="color:#fff">تجارة البطاقات الإلكترونية</strong> لأغراض الألعاب والتطبيقات والخدمات الرقمية. جميع العلامات التجارية المذكورة هي ملك لأصحابها ويُشار إليها لأغراض التعريف فقط.</p>
+    <p>نلتزم بتطبيق سياسات الخصوصية وحماية المستهلك وفقاً لتشريعات دولة الإمارات العربية المتحدة.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq-section">
+  <h2>الأسئلة الشائعة</h2>
+  <p class="faq-note"><strong>ملاحظة:</strong> إذا لم تجد إجابة سؤالك هنا، تواصل معنا مباشرة وسنرد عليك في أقرب وقت.</p>
+  <div class="faq-list">
+    <div class="faq"><button class="faq-q"><span>كيف أشتري بطاقة إلكترونية؟</span><span class="faq-icon">+</span></button><div class="faq-a">اختر نوع البطاقة والفئة المناسبة، أتمم عملية الدفع، وسيصلك كود البطاقة فوراً على بريدك الإلكتروني أو واتساب.</div></div>
+    <div class="faq"><button class="faq-q"><span>ما هي طرق الدفع المتاحة؟</span><span class="faq-icon">+</span></button><div class="faq-a">ندعم الدفع عبر البطاقات البنكية (Visa / Mastercard)، التحويل المصرفي، Apple Pay، والمحافظ الإلكترونية.</div></div>
+    <div class="faq"><button class="faq-q"><span>كم يستغرق توصيل البطاقة؟</span><span class="faq-icon">+</span></button><div class="faq-a">التوصيل فوري! بمجرد تأكيد الدفع، يصلك الكود خلال دقائق معدودة.</div></div>
+    <div class="faq"><button class="faq-q"><span>هل البطاقات أصلية؟</span><span class="faq-icon">+</span></button><div class="faq-a">نعم، جميع البطاقات أصلية 100% ومصدرها موزعون معتمدون. نضمن لك صلاحية كل كود.</div></div>
+    <div class="faq"><button class="faq-q"><span>هل يمكنني استرجاع المبلغ؟</span><span class="faq-icon">+</span></button><div class="faq-a">نظراً لطبيعة المنتجات الرقمية، لا يمكن الاسترجاع بعد إرسال الكود. في حال وجود مشكلة بالكود، تواصل معنا وسنحلها فوراً.</div></div>
+    <div class="faq"><button class="faq-q"><span>هل المتجر مرخّص؟</span><span class="faq-icon">+</span></button><div class="faq-a">نعم، بطاقتك مؤسسة مرخّصة رسمياً من دائرة الاقتصاد والسياحة - دبي برقم رخصة 1558542، نشاط تجارة البطاقات الإلكترونية.</div></div>
+    <div class="faq"><button class="faq-q"><span>هل يمكنني شراء بطاقة كهدية؟</span><span class="faq-icon">+</span></button><div class="faq-a">بالتأكيد! يمكنك إرسال كود البطاقة لأي شخص كهدية رقمية مميزة.</div></div>
+    <div class="faq"><button class="faq-q"><span>كيف أتواصل مع الدعم الفني؟</span><span class="faq-icon">+</span></button><div class="faq-a">يمكنك التواصل معنا عبر واتساب أو البريد الإلكتروني، وسنرد عليك في أسرع وقت ممكن.</div></div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq').forEach(f=>f.classList.remove('open'));
+    if(!open) item.classList.add('open');
+  });
+});
+</script>
+
+<section class="legal-section">
+  <h2>الصفحات القانونية</h2>
+  <div class="legal-links">
+    <a href="terms.html" class="legal-link">الشروط والأحكام</a>
+    <a href="privacy.html" class="legal-link">سياسة الخصوصية</a>
+    <a href="disclaimer.html" class="legal-link">إخلاء المسؤولية</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="flogo"><span>بطاقتك</span> | Yourcard</div>
+  <p>لديك أسئلة؟ تواصل معنا</p>
+  <p class="copy">بطاقتك لتجارة البطاقات الإلكترونية © 2026 — جميع الحقوق محفوظة</p>
+  <p class="copy">رخصة رقم 1558542 — دائرة الاقتصاد والسياحة، دبي</p>
+</footer>
+
+</body>
+</html>
