@@ -46,6 +46,17 @@ a{text-decoration:none;color:inherit}
 .star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
 
+/* ===== FORM CARD ===== */
+.form-wrap{max-width:520px;margin:-80px auto 0;padding:0 20px;position:relative;z-index:10}
+.form-card{background:#fff;border-radius:20px;padding:32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1)}
+.form-title{font-size:1.25rem;font-weight:800;text-align:center;margin-bottom:6px;color:#111}
+.form-sub{text-align:center;color:#888;font-size:.85rem;margin-bottom:22px;line-height:1.7}
+.cta-btn{display:block;width:100%;background:linear-gradient(135deg,#f07a8d,#e55a73);color:#fff;padding:16px;border-radius:12px;font-family:inherit;font-size:1.05rem;font-weight:700;text-align:center;text-decoration:none;margin-bottom:12px;transition:.3s;position:relative;overflow:hidden;border:none;cursor:pointer}
+.cta-btn:last-child{margin-bottom:0}
+.cta-btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:.5s}
+.cta-btn:hover::before{left:100%}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(240,122,141,.35)}
+
 /* ===== HERO ===== */
 .hero{min-height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 80px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(240,122,141,.12) 0%,transparent 70%);pointer-events:none;animation:pulse-glow 4s ease-in-out infinite}
@@ -231,7 +242,17 @@ a{text-decoration:none;color:inherit}
   </div>
 </section>
 
-<section class="hero" style="padding-top:80px">
+<div class="form-wrap">
+  <div class="form-card">
+    <h2 class="form-title">تصفّح الدلائل الإرشادية</h2>
+    <p class="form-sub">هذه أزرار تنقل داخل الموقع فقط ولا تُجري أي معاملة مالية.</p>
+    <a href="#guide" class="cta-btn" onclick="event.preventDefault();document.getElementById('guide').scrollIntoView({behavior:'smooth'})">📱 دليل إعادة شحن الرصيد</a>
+    <a href="#guide" class="cta-btn" onclick="event.preventDefault();document.getElementById('guide').scrollIntoView({behavior:'smooth'})">💳 دليل إعادة التعبئة</a>
+    <a href="#steps" class="cta-btn" onclick="event.preventDefault();document.getElementById('steps').scrollIntoView({behavior:'smooth'})">📖 كيف تشحن رصيدك</a>
+  </div>
+</div>
+
+<section class="hero" style="padding-top:40px">
   <div class="ny-hero-decoration">
     <div class="ny-year"><span class="sparkle">✨</span> 2027 <span class="sparkle">✨</span></div>
     <div class="ny-text">🎆 سنة جديدة سعيدة 🎆</div>
