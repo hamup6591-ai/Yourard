@@ -22,8 +22,32 @@ a{text-decoration:none;color:inherit}
 .nav-links a::after{content:"";position:absolute;bottom:-4px;right:0;width:0;height:2px;background:var(--pink);transition:.3s}
 .nav-links a:hover::after{width:100%}
 
+/* ===== BANNER ===== */
+.banner{position:relative;margin-top:94px;height:340px;overflow:hidden;background:linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%)}
+.banner::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E") repeat;opacity:.6}
+.banner-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.banner-logo{font-size:clamp(2.5rem,6vw,4rem);font-weight:900;background:linear-gradient(135deg,#FFD700,#FFA500,#FF6347,#FFD700);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer-bg 3s linear infinite;margin-bottom:12px}
+.banner-tagline{font-size:clamp(1rem,2.5vw,1.4rem);color:rgba(255,255,255,.85);font-weight:600;margin-bottom:20px;letter-spacing:1px}
+.banner-tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.banner-tag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:8px 20px;border-radius:30px;font-size:.85rem;font-weight:600;color:rgba(255,255,255,.8);transition:.3s}
+.banner-tag:hover{background:rgba(240,122,141,.15);border-color:rgba(240,122,141,.3);color:var(--pink)}
+
+.banner-shape{position:absolute;border-radius:50%;pointer-events:none}
+.shape1{width:300px;height:300px;background:radial-gradient(circle,rgba(240,122,141,.15),transparent 70%);top:-80px;right:-60px;animation:float 6s ease-in-out infinite}
+.shape2{width:200px;height:200px;background:radial-gradient(circle,rgba(99,102,241,.12),transparent 70%);bottom:-50px;left:-40px;animation:float 8s ease-in-out infinite reverse}
+.shape3{width:150px;height:150px;background:radial-gradient(circle,rgba(255,215,0,.1),transparent 70%);top:20%;left:15%;animation:float 7s ease-in-out infinite 1s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.05)}}
+
+.banner-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);width:80%;left:10%}
+.banner-line.top{top:30%}
+.banner-line.bottom{top:70%}
+
+.banner-stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
 /* ===== HERO ===== */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 80px;position:relative;overflow:hidden}
+.hero{min-height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 80px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(240,122,141,.12) 0%,transparent 70%);pointer-events:none;animation:pulse-glow 4s ease-in-out infinite}
 .hero::after{content:"";position:absolute;bottom:-100px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 70%);pointer-events:none}
 @keyframes pulse-glow{0%,100%{opacity:.6;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.1)}}
@@ -156,8 +180,11 @@ a{text-decoration:none;color:inherit}
 /* ===== RESPONSIVE ===== */
 @media(max-width:768px){
   .nav-links{display:none}
-  .hero{padding:140px 20px 60px;min-height:auto}
+  .hero{padding:60px 20px 60px;min-height:auto}
   .ny-year{font-size:3rem!important}
+  .banner{height:260px;margin-top:80px}
+  .banner-tags{gap:6px}
+  .banner-tag{padding:6px 14px;font-size:.8rem}
   .guide-grid{grid-template-columns:1fr}
   .steps-row{grid-template-columns:1fr;gap:20px}
   .info-grid{grid-template-columns:1fr;gap:6px}
@@ -185,7 +212,26 @@ a{text-decoration:none;color:inherit}
   </div>
 </nav>
 
-<section class="hero" style="padding-top:160px">
+<section class="banner">
+  <div class="banner-shape shape1"></div>
+  <div class="banner-shape shape2"></div>
+  <div class="banner-shape shape3"></div>
+  <div class="banner-line top"></div>
+  <div class="banner-line bottom"></div>
+  <div class="banner-stars" id="stars"></div>
+  <div class="banner-content">
+    <div class="banner-logo">بطاقتك | Yourcard</div>
+    <div class="banner-tagline">دليلك الإرشادي المستقل لخدمات شحن الرصيد</div>
+    <div class="banner-tags">
+      <span class="banner-tag">📱 شحن الرصيد</span>
+      <span class="banner-tag">💳 بطاقات مسبقة</span>
+      <span class="banner-tag">🏦 تطبيقات بنكية</span>
+      <span class="banner-tag">🌐 الموقع الرسمي</span>
+    </div>
+  </div>
+</section>
+
+<section class="hero" style="padding-top:80px">
   <div class="ny-hero-decoration">
     <div class="ny-year"><span class="sparkle">✨</span> 2027 <span class="sparkle">✨</span></div>
     <div class="ny-text">🎆 سنة جديدة سعيدة 🎆</div>
@@ -369,6 +415,21 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 window.addEventListener('scroll',()=>{
   document.querySelector('.nav').style.padding=window.scrollY>50?'10px 30px':'16px 30px';
 });
+
+// Banner stars
+(function(){
+  const sc=document.getElementById('stars');
+  for(let i=0;i<40;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.setProperty('--d',(2+Math.random()*3)+'s');
+    s.style.animationDelay=Math.random()*3+'s';
+    s.style.width=s.style.height=(1+Math.random()*3)+'px';
+    sc.appendChild(s);
+  }
+})();
 
 // Confetti & Fireworks
 (function(){
