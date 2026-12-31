@@ -14,10 +14,10 @@ body{font-family:'Cairo',sans-serif;background:var(--dark);color:#fff;line-heigh
 a{text-decoration:none;color:inherit}
 
 /* ===== NAVBAR ===== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 30px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(10,10,15,.7);border-bottom:1px solid var(--border);transition:.3s}
-.nav .logo{font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,#fff 40%,var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 30px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(255,255,255,.95);border-bottom:1px solid rgba(0,0,0,.08);transition:.3s;box-shadow:0 2px 20px rgba(0,0,0,.05)}
+.nav .logo{font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,var(--pink) 40%,#e55a73);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .nav-links{display:flex;gap:24px}
-.nav-links a{font-size:.9rem;font-weight:600;opacity:.7;transition:.3s;position:relative}
+.nav-links a{font-size:.9rem;font-weight:600;color:#333;opacity:.7;transition:.3s;position:relative}
 .nav-links a:hover{opacity:1;color:var(--pink)}
 .nav-links a::after{content:"";position:absolute;bottom:-4px;right:0;width:0;height:2px;background:var(--pink);transition:.3s}
 .nav-links a:hover::after{width:100%}
@@ -46,6 +46,24 @@ a{text-decoration:none;color:inherit}
 .btn-secondary:hover{border-color:var(--pink);background:var(--pink-glow);transform:translateY(-2px)}
 
 @keyframes fade-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== NEW YEAR CELEBRATION ===== */
+.ny-banner{background:linear-gradient(135deg,#FFD700,#FFA500,#FF6347,#FFD700);padding:10px 20px;text-align:center;font-weight:800;font-size:.95rem;color:#000;position:fixed;top:0;left:0;right:0;z-index:200;animation:shimmer-bg 3s linear infinite;background-size:300% 100%}
+@keyframes shimmer-bg{0%{background-position:0 0}100%{background-position:300% 0}}
+.nav{top:38px!important}
+
+.confetti-container{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti{position:absolute;width:10px;height:10px;top:-20px;animation:confetti-fall linear infinite}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+.firework{position:absolute;width:4px;height:4px;border-radius:50%;animation:firework-burst 1.5s ease-out infinite}
+@keyframes firework-burst{0%{transform:scale(0);opacity:1;box-shadow:0 0 10px 4px currentColor}50%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+
+.ny-hero-decoration{text-align:center;margin-bottom:20px;animation:fade-up .8s ease}
+.ny-year{font-size:clamp(3rem,8vw,6rem);font-weight:900;background:linear-gradient(135deg,#FFD700,#FFA500,#FF6347);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:4px;text-shadow:none}
+.ny-text{font-size:1.1rem;color:#FFD700;font-weight:700;letter-spacing:2px}
+.sparkle{display:inline-block;animation:sparkle-anim 1.5s ease-in-out infinite}
+@keyframes sparkle-anim{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
 
 /* ===== SCROLL ANIMATIONS ===== */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
@@ -138,7 +156,8 @@ a{text-decoration:none;color:inherit}
 /* ===== RESPONSIVE ===== */
 @media(max-width:768px){
   .nav-links{display:none}
-  .hero{padding:100px 20px 60px;min-height:auto}
+  .hero{padding:140px 20px 60px;min-height:auto}
+  .ny-year{font-size:3rem!important}
   .guide-grid{grid-template-columns:1fr}
   .steps-row{grid-template-columns:1fr;gap:20px}
   .info-grid{grid-template-columns:1fr;gap:6px}
@@ -149,6 +168,10 @@ a{text-decoration:none;color:inherit}
 </style>
 </head>
 <body>
+
+<div class="ny-banner">🎆 كل عام وأنتم بخير — سنة سعيدة 2027 🎇</div>
+
+<div class="confetti-container" id="confetti"></div>
 
 <div class="grid-bg"></div>
 
@@ -162,7 +185,11 @@ a{text-decoration:none;color:inherit}
   </div>
 </nav>
 
-<section class="hero">
+<section class="hero" style="padding-top:160px">
+  <div class="ny-hero-decoration">
+    <div class="ny-year"><span class="sparkle">✨</span> 2027 <span class="sparkle">✨</span></div>
+    <div class="ny-text">🎆 سنة جديدة سعيدة 🎆</div>
+  </div>
   <div class="hero-badge"><span class="dot"></span> دليل إرشادي مستقل — لا نقدم خدمات اتصالات</div>
   <h1>دليلك الشامل لـ<em>شحن رصيد الجوال</em></h1>
   <p class="hero-sub">معلومات إرشادية عامة حول طرق شحن الرصيد وتعبئة خطوط الجوال — محتوى توعوي مستقل لا يمثّل أي شركة اتصالات.</p>
@@ -342,6 +369,63 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 window.addEventListener('scroll',()=>{
   document.querySelector('.nav').style.padding=window.scrollY>50?'10px 30px':'16px 30px';
 });
+
+// Confetti & Fireworks
+(function(){
+  const container=document.getElementById('confetti');
+  const colors=['#FFD700','#FF6347','#00CED1','#FF69B4','#7B68EE','#FFA500','#00FF7F','#FF4500'];
+  const shapes=['■','●','▲','★','◆'];
+
+  function createConfetti(){
+    const el=document.createElement('div');
+    el.style.cssText=`position:absolute;top:-20px;left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;color:${colors[Math.floor(Math.random()*colors.length)]};animation:confetti-fall ${3+Math.random()*4}s linear;opacity:${.6+Math.random()*.4};pointer-events:none`;
+    el.textContent=shapes[Math.floor(Math.random()*shapes.length)];
+    container.appendChild(el);
+    setTimeout(()=>el.remove(),7000);
+  }
+
+  function createFirework(){
+    const x=10+Math.random()*80;
+    const y=10+Math.random()*40;
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<12;i++){
+      const spark=document.createElement('div');
+      const angle=(i/12)*360;
+      const dist=30+Math.random()*50;
+      const dx=Math.cos(angle*Math.PI/180)*dist;
+      const dy=Math.sin(angle*Math.PI/180)*dist;
+      spark.style.cssText=`position:absolute;left:${x}%;top:${y}%;width:${3+Math.random()*4}px;height:${3+Math.random()*4}px;border-radius:50%;background:${color};pointer-events:none;animation:none;box-shadow:0 0 6px ${color};transition:all 1s ease-out;opacity:1`;
+      container.appendChild(spark);
+      requestAnimationFrame(()=>{
+        spark.style.transform=`translate(${dx}px,${dy}px)`;
+        spark.style.opacity='0';
+      });
+      setTimeout(()=>spark.remove(),1200);
+    }
+  }
+
+  // Launch confetti every 200ms for first 8 seconds
+  let confettiCount=0;
+  const confettiInterval=setInterval(()=>{
+    createConfetti();
+    confettiCount++;
+    if(confettiCount>40) clearInterval(confettiInterval);
+  },200);
+
+  // Then occasional confetti
+  setInterval(()=>{if(Math.random()>.6)createConfetti()},800);
+
+  // Fireworks every 2 seconds for first 10 seconds
+  let fwCount=0;
+  const fwInterval=setInterval(()=>{
+    createFirework();
+    fwCount++;
+    if(fwCount>5) clearInterval(fwInterval);
+  },2000);
+
+  // Then occasional fireworks
+  setInterval(()=>{if(Math.random()>.7)createFirework()},4000);
+})();
 </script>
 
 </body>
